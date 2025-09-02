@@ -12,16 +12,25 @@ export default class Utilities {
   }
 
   #applyInitialState(element, classes) {
-    element.classList.add(classes.active, classes.from);
+    const activeClasses = classes.active.split(" ").filter(Boolean);
+    const fromClasses = classes.from.split(" ").filter(Boolean);
+
+    element.classList.add(...activeClasses, ...fromClasses);
   }
 
   #applyFinalState(element, classes) {
-    element.classList.remove(classes.from);
-    element.classList.add(classes.to);
+    const fromClasses = classes.from.split(" ").filter(Boolean);
+    const toClasses = classes.to.split(" ").filter(Boolean);
+
+    element.classList.remove(...fromClasses);
+    element.classList.add(...toClasses);
   }
 
   #cleanup(element, classes) {
-    element.classList.remove(classes.to, classes.active);
+    const toClasses = classes.to.split(" ").filter(Boolean);
+    const activeClasses = classes.active.split(" ").filter(Boolean);
+
+    element.classList.remove(...toClasses, ...activeClasses);
   }
 
   #nextFrame() {
